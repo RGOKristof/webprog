@@ -1,0 +1,6 @@
+sortProductsByPrice(products, direction){
+    // Checks
+
+
+    
+}
