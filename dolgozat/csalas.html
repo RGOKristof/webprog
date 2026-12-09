@@ -250,7 +250,7 @@
   </span>
   <div class="tnb-right">
     <a class="tnb-link" href="#">Spaces</a>
-    <a class="tnb-link" href="#">Upgrade</a>
+    <a class="tnb-link" href="#">Upgrape</a>
     <a class="adv-badge" href="#">
       <svg class="fox" viewBox="0 0 26 26"><rect x="3" y="7" width="20" height="16" rx="4" fill="#E39B3A"/><path d="M4 9 6 2l5 6M22 9l-2-7-5 6" fill="#E39B3A"/><rect x="8" y="13" width="3" height="3" fill="#222"/><rect x="15" y="13" width="3" height="3" fill="#222"/><rect x="8" y="17" width="10" height="5" rx="2" fill="#fff"/></svg>
       <span><b>W3Schools app</b><small>Start the adventure</small></span>
@@ -624,18 +624,145 @@ Array(<span class="str">"Saab"</span>, <span class="str">"Volvo"</span>, <span c
 <!--FEALADATOK-->
 <!--1.-->
 <script type="text/plain" id="elsofeladat">
+function getRectangleArea(width, height) {
+  const isWidthNumber = typeof width === "number" && !Number.isNaN(width);
+  const isHeightNumber = typeof height === "number" && !Number.isNaN(height);
 
+  if (!isWidthNumber || !isHeightNumber) {
+    throw new Error("A méreteknek számnak kell lenniük!");
+  }
+  if (width <= 0 || height <= 0) {
+    throw new Error("A méreteknek pozitívnak kell lenniük!");
+  }
+  return width * height;
+}
+
+function describeRectangle(width, height) {
+  try {
+    return `A téglalap területe: ${getRectangleArea(width, height)}`;
+  } catch (error) {
+    return `Hiba: ${error.message}`;
+  }
+}
 </script>
 <!--2.-->
 <script type="text/plain" id="masodikfeladat">
+const MAX_AGE = 130;
+const VOTING_AGE = 18;
 
+function parseAge(text) {
+  if (typeof text !== "string") {
+    throw new Error("Az életkor csak szöveg lehet!");
+  }
+
+  const trimmedText = text.trim();
+  if (!/^\d+$/.test(trimmedText)) {
+    throw new Error("Az életkor nem egész szám!");
+  }
+
+  const age = Number(trimmedText);
+  if (age > MAX_AGE) {
+    throw new Error(`Az életkor nem lehet ${MAX_AGE}-nál nagyobb!`);
+  }
+  return age;
+}
+
+function canVote(text) {
+  try {
+    return parseAge(text) >= VOTING_AGE ? "Szavazhat." : "Még nem szavazhat.";
+  } catch (error) {
+    return `Hiba: ${error.message}`;
+  }
+}
 </script>
 <!--3.-->
 <script type="text/plain" id="harmadikfeladat">
 
+function getMax(numbers) {
+  if (!Array.isArray(numbers)) {
+    throw new Error("A bemenet nem tömb!");
+  }
+  if (numbers.length === 0) {
+    throw new Error("A tömb üres!");
+  }
+
+  const containsOnlyNumbers = numbers.every(
+    (number) => typeof number === "number" && !Number.isNaN(number)
+  );
+  if (!containsOnlyNumbers) {
+    throw new Error("A tömb csak számokat tartalmazhat!");
+  }
+
+  return numbers.reduce((max, current) => (current > max ? current : max));
+}
+
+function maxOrDefault(numbers, defaultValue) {
+  try {
+    return getMax(numbers);
+  } catch {
+    return defaultValue;
+  }
+}
 </script>
 <!--4.-->
 <script type="text/plain" id="negyedikfeladat">
+  const MAX_SCORE = 100;
+
+function parseScore(line) {
+  if (typeof line !== "string") {
+    throw new Error("A sor csak szöveg lehet!");
+  }
+
+  const parts = line.split(":");
+  if (parts.length !== 2) {
+    throw new Error("Hibás formátum!");
+  }
+
+  const name = parts[0].trim();
+  if (name === "") {
+    throw new Error("Hiányzó név!");
+  }
+
+  const scoreText = parts[1].trim();
+  if (!/^\d+$/.test(scoreText) || Number(scoreText) > MAX_SCORE) {
+    throw new Error("Érvénytelen pontszám!");
+  }
+
+  return { name, score: Number(scoreText) };
+}
+
+function rankResults(lines) {
+  if (!Array.isArray(lines)) {
+    throw new Error("A bemenet nem tömb!");
+  }
+  if (lines.length === 0) {
+    throw new Error("A tömb üres!");
+  }
+
+  const validResults = [];
+  let invalidCount = 0;
+
+  for (const line of lines) {
+    try {
+      validResults.push(parseScore(line));
+    } catch {
+      invalidCount++;
+    }
+  }
+
+  const invalidSummary = `Hibás sorok: ${invalidCount}`;
+  if (validResults.length === 0) {
+    return `Nincs érvényes sor. | ${invalidSummary}`;
+  }
+
+  const ranking = validResults
+    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, "hu"))
+    .map((result, index) => `${index + 1}. ${result.name} (${result.score})`)
+    .join(", ");
+
+  return `Rangsor: ${ranking} | ${invalidSummary}`;
+}
+
 </script>
 <script>
   // a bal menüt úgy görgetjük, hogy az aktív elem látszódjon (mint az eredetin)
