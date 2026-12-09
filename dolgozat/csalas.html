@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript new Array Constructor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#04AA6D;
+    --dark:#282A35;
+    --light:#E7E9EB;
+    --sans:"Source Sans Pro","Source Sans 3",sans-serif;
+    --ui:"Segoe UI",-apple-system,Arial,Verdana,sans-serif;
+    --mono:Consolas,Menlo,"courier new",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--ui);font-size:16px;line-height:1.5;color:#000;background:#fff}
+  a{color:inherit}
+  h1,h2,h3{font-family:"Segoe UI",Arial,sans-serif;font-weight:400;margin:10px 0}
+  h1{font-size:42px;line-height:1.5}
+  h2{font-size:32px;line-height:1.5}
+  h3{font-size:24px;line-height:1.5}
+  p{margin:19.2px 0}
+
+  /* ============ TOP NAV ============ */
+  #pagetop{position:fixed;top:0;left:0;right:0;height:56px;background:#fff;z-index:20;
+    display:flex;align-items:center;font-family:var(--sans);font-size:16px;white-space:nowrap}
+  .logo{display:flex;flex-direction:column;align-items:center;justify-content:center;width:75px;height:56px;
+    text-decoration:none;color:#04AA6D;padding-left:4px}
+  .logo .w3{font-family:"Segoe UI",Arial,sans-serif;font-weight:800;font-size:27px;line-height:22px;letter-spacing:-1px;position:relative}
+  .logo .w3 sup{font-size:13px;position:absolute;top:-6px;right:-9px;line-height:1}
+  .logo .sch{font-size:11.5px;font-weight:700;line-height:12px;color:#04AA6D;margin-top:2px}
+  .tnb-btn{padding:16px;display:flex;align-items:center;gap:6px;cursor:pointer;text-decoration:none}
+  .tnb-btn:hover{background:#E7E9EB}
+  .caret{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #000;margin-top:1px}
+  .search{position:relative;padding:10px 8px;margin-left:8px}
+  .search input{width:139px;height:36px;border:1px solid rgba(0,0,0,.25);border-radius:25px;padding:5px 40px 5px 15px;
+    font-family:var(--sans);font-size:16px;color:#222;outline:none}
+  .search input::placeholder{font-style:italic;color:#757575}
+  .search svg{position:absolute;right:20px;top:20px}
+  .icon-btn{width:28px;height:56px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .tnb-right{margin-left:auto;display:flex;align-items:center;height:56px;padding-right:10px}
+  .tnb-link{padding:16px;text-decoration:none}
+  .tnb-link:hover{background:#E7E9EB}
+  .adv-badge{position:relative;display:flex;align-items:center;gap:8px;height:40px;padding:4px 14px 4px 10px;margin:0 6px;
+    background:rgba(163,207,251,.35);border:1px solid #A3CFFB;border-radius:12px;text-decoration:none;line-height:1.1}
+  .adv-badge .fox{width:26px;height:26px}
+  .adv-badge b{display:block;font-size:14px;font-weight:600}
+  .adv-badge small{display:block;font-size:11px;color:#444}
+  .adv-badge .new{position:absolute;top:-8px;right:-8px;background:#FFC800;color:#000;font-size:9px;font-weight:700;
+    padding:1px 5px;border-radius:8px}
+  .btn-paid{background:#9763F6;color:#fff;border-radius:8px;padding:8px 16px;height:40px;display:flex;align-items:center;
+    text-decoration:none;margin-left:8px}
+  .btn-signin{background:var(--green);color:#fff;border-radius:8px;padding:8px 16px;height:40px;display:flex;align-items:center;
+    text-decoration:none;margin-left:14px}
+
+  /* ============ SUB NAV ============ */
+  #subtopnav{position:fixed;top:56px;left:0;right:0;height:33px;background:var(--dark);z-index:19;display:flex;
+    overflow:hidden;white-space:nowrap;padding-right:33px}
+  #subtopnav a{font-family:var(--sans);font-size:15px;letter-spacing:1px;color:#fff;padding:5px 15px;line-height:22.5px;
+    text-decoration:none;text-transform:uppercase}
+  #subtopnav a:hover{background:#000;color:#fff}
+  #subtopnav a.active{background:var(--light);color:#000;font-weight:700}
+  #subtopnav .scroll-r{position:absolute;right:0;top:0;width:33px;height:33px;background:var(--dark);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:15px}
+
+  /* ============ LEFT MENU ============ */
+  #leftmenu{position:fixed;top:0;left:0;width:230px;height:100vh;padding-top:89px;z-index:5}
+  #leftmenuinner{height:100%;overflow-y:scroll;background:var(--light);padding:20px 0 0 8px;
+    scrollbar-width:thin;scrollbar-color:#888 #f1f1f1}
+  #leftmenuinner h2{font-size:14px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:2px;margin:-4px 0 4px;
+    font-family:"Segoe UI",Arial,sans-serif;line-height:21px;padding-left:2px}
+  #leftmenuinner h2.sp{margin-top:20px}
+  #leftmenuinner a{display:block;position:relative;font-family:var(--sans);font-size:16px;line-height:24px;
+    padding:2px 15px 1px 17px;text-decoration:none;color:#000;border-left:2px solid transparent}
+  #leftmenuinner a:hover{background:#ccc}
+  #leftmenuinner a.acc::after{content:"";position:absolute;right:8px;top:12px;border-left:4px solid transparent;
+    border-right:4px solid transparent;border-top:5px solid #888}
+  #leftmenuinner a.open{background:#fff}
+  #leftmenuinner .sub{background:#fff}
+  #leftmenuinner .sub a{padding-left:27px}
+  #leftmenuinner .sub a.active{background:#E7E9EB;border-left:4px solid var(--green);padding-left:25px;font-weight:600}
+  #leftmenuinner .new-tag{font-size:12px;color:#fff;background:var(--green);border-radius:4px;padding:0 5px;margin-left:6px}
+  .lm-spacer{height:60px}
+
+  /* ============ LAYOUT ============ */
+  #belowtopnav{margin-left:230px;background:var(--light);display:flex;align-items:flex-start;padding-top:90px}
+  #main{width:83.333%;background:#fff;padding:16px 32px 32px;min-width:0}
+  #right{width:16.667%;padding:16px 8px;align-self:stretch}
+
+  /* ads placeholders */
+  .ad{background:#f4f4f4;margin:0 -16px;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:12px}
+  #mainLeaderboard{height:250px;background:#fff}
+  .remove-ads{display:block;text-align:center;color:#2374FF;font-size:14px;font-weight:600;text-decoration:none;margin:12px 0}
+
+  /* heading with bookmark */
+  .with-bookmark{display:flex;justify-content:space-between;align-items:flex-end;padding-right:20px;position:relative}
+  .with-bookmark svg{position:absolute;right:0;top:8px}
+
+  /* buttons */
+  .nextprev{display:flex;justify-content:space-between;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-size:18px;line-height:27px;padding:8px 19px;
+    border-radius:5px;text-decoration:none;cursor:pointer}
+  .btn-prev{border:1px solid #000;background:#fff;color:#000}
+  .btn-prev:hover{background:#ddd}
+  .btn-next{border:1px solid var(--green);background:var(--green);color:#fff}
+  .btn-next:hover{background:#059862}
+  .try{display:inline-block;background:var(--green);color:#fff;font-family:var(--sans);font-size:17px;line-height:25.5px;
+    padding:6px 18px;border-radius:5px;text-decoration:none;margin:0 0 16px}
+  .try:hover{background:#059862}
+
+  /* panels */
+  .ws-info{background:#D9EEE1;padding:32px;margin:24px -32px}
+  .ws-info p{margin:0}
+  .ws-note{background:#FFFFCC;padding:16px 32px;margin:24px -32px}
+  .ws-note h2{margin:10px 0}
+  .ws-note.large a{font-size:18px;display:inline-block}
+  .ws-note.large p{margin:19.2px 0}
+  .example{background:var(--light);padding:8px 20px;margin:24px -20px;border-radius:5px}
+  .example h3{margin:10px 0}
+  .code{background:#fff;font-family:var(--mono);font-size:15px;line-height:22.5px;padding:8px 12px;margin:16px 0;
+    border-left:4px solid var(--green);white-space:pre;overflow-x:auto}
+  .kw{color:#005CC5}
+  .str{color:#008000}
+  .num{color:#990055}
+  .cm{color:#708090}
+  code.cs{font-family:var(--mono);font-size:16px;color:#D2143A;background:rgba(222,222,222,.3);padding:0 4px}
+  hr{border:0;border-top:1px solid #d3d3d3;margin:20px -16px}
+
+  /* table */
+  .stretch{margin:0 -16px}
+  table.ws{width:100%;border-collapse:collapse;border:1px solid #ccc;margin:20px 0}
+  table.ws th,table.ws td{text-align:left;padding:8px 8px 8px 16px;vertical-align:top}
+  table.ws th{font-weight:700}
+  table.ws tr{border-bottom:1px solid #ddd}
+  table.ws tr:nth-child(even){background:var(--light)}
+  table.ws th:first-child,table.ws td:first-child{width:25%}
+  table.ws td:first-child{width:auto}
+
+  /* share */
+  .h2share{display:flex;justify-content:space-between;align-items:center}
+  .share{display:flex;align-items:center;gap:6px;font-size:12px;letter-spacing:1px;color:#555;font-weight:600}
+  .share span.ic{width:32px;height:32px;border-radius:50%;background:#f1f1f1;display:flex;align-items:center;justify-content:center}
+
+  /* exercise */
+  #exercisecontainer{background:#2D3748;border-radius:15px;padding:20px 20px 40px;font-family:var(--sans);color:#fff;text-align:center}
+  #exercisecontainer h2{color:#fff;margin:10px 0 0}
+  .qmark{display:inline-block;background:#424B5A;border-radius:15px;font-size:18px;padding:0 10px;line-height:27px;vertical-align:top;margin-left:4px;transform:translateY(-6px);cursor:help}
+  .exq{font-size:18px;margin:4px 0 0}
+  .exq code{font-family:var(--mono);background:#15202B;border-radius:2px;padding:0 4px 2px}
+  .codeblock{display:inline-block;font-family:var(--mono);font-size:18px;background:#15202B;padding:8px 16px;border-radius:5px;margin-top:4px}
+  .quiz{width:650px;max-width:100%;margin:30px auto 0;text-align:left}
+  .quizoption{background:rgba(255,255,255,.2);border-radius:5px;padding:8px 16px;margin-bottom:5px;display:flex;align-items:center;gap:16px;cursor:pointer}
+  .quizoption:hover{background:rgba(255,255,255,.3)}
+  .quizoption input{margin:0;accent-color:var(--green)}
+  .quizoption code{font-family:var(--mono);padding:0 4px 2px}
+  .quizoption.ok{background:rgba(4,170,109,.55)}
+  .quizoption.bad{background:rgba(210,20,58,.5)}
+  .ws-btn{background:var(--green);color:#fff;border:0;font-family:var(--sans);font-size:17px;padding:6px 18px;border-radius:5px;margin-top:22px;cursor:pointer}
+  .ws-btn:hover{background:#059862}
+  #exmsg{min-height:24px;margin-top:10px}
+
+  .track{display:flex;justify-content:center;margin-top:-45px;pointer-events:none}
+  .track a{pointer-events:auto;border:1px solid #ccc;border-radius:5px;padding:8px 20px;font-size:16px;text-decoration:none;color:#333;background:#fff;font-family:var(--sans)}
+
+  /* right column */
+  .cert{background:#fff;border-radius:6px;text-align:center;padding:16px 12px 18px;margin-bottom:16px;font-family:var(--sans)}
+  .cert .mini{color:var(--green);font-weight:800;font-size:15px;line-height:1}
+  .cert .mini small{display:block;font-size:8px}
+  .jsbox{width:46px;height:46px;background:#F7DF1E;border-radius:6px;margin:14px auto 10px;display:flex;align-items:flex-end;justify-content:center;
+    font-weight:700;font-size:22px;padding-bottom:2px;color:#000;font-family:"Segoe UI",Arial,sans-serif}
+  .cert h4{font-size:21px;line-height:1.15;margin:0 0 8px;font-weight:700}
+  .cert .price{color:var(--green);font-size:34px;font-weight:700;line-height:1.1;margin-bottom:12px}
+  .cert a{display:block;background:var(--green);color:#fff;border-radius:5px;padding:9px;text-decoration:none;font-weight:600;font-size:15px}
+  .social{display:flex;justify-content:center;gap:6px;margin:10px 0 0}
+  .social span{width:20px;height:20px;background:#000;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700}
+  .sticky{position:sticky;top:100px}
+  .side-ad{height:125px;background:#2b2b2b;border-radius:2px}
+
+  /* ============ ADVENTURE BAND ============ */
+  .adventure{position:relative;height:350px;overflow:hidden;
+    background:linear-gradient(#cfe4ef 0,#dbeaf1 55%,#9cc56a 55%,#8bbb57 64%,#c2c0b3 64%,#bdbbae 76%,#86b650 76%,#6fa63f 100%);
+    z-index:6}
+  .adventure .txt{position:absolute;left:270px;top:40px}
+  .adventure .tag{font-size:11px;letter-spacing:2px;font-weight:700;color:#b8860b}
+  .adventure h3{font-size:26px;font-weight:700;margin:2px 0;font-family:"Segoe UI",Arial,sans-serif}
+  .adventure p{margin:0 0 14px;font-size:15px;color:#333}
+  .stores{display:flex;gap:10px}
+  .stores a{background:#000;color:#fff;border-radius:6px;padding:6px 14px 6px 12px;text-decoration:none;display:flex;align-items:center;gap:8px;line-height:1.05}
+  .stores small{display:block;font-size:9px}
+  .stores b{display:block;font-size:17px}
+  .tree{position:absolute;border-radius:50%;background:radial-gradient(circle at 40% 35%,#b9d9a3,#86b56a 70%)}
+  .trunk{position:absolute;width:10px;background:#7a5a3a}
+  .sign{position:absolute;left:615px;top:205px;background:#a57a52;color:#3b2a1a;border:3px solid #5d4330;font:700 13px var(--mono);padding:4px 14px;letter-spacing:1px}
+  .bubble{position:absolute;left:870px;top:210px;background:#fff;border:3px solid #222;font:13px var(--mono);padding:8px 16px;text-align:center;line-height:1.5}
+  .hero{position:absolute;left:800px;top:220px;width:42px;height:62px;background:#e39b3a;border-radius:8px 8px 4px 4px;box-shadow:inset 0 -18px 0 #ffd24a}
+  .hero::before{content:"";position:absolute;left:-2px;top:-10px;width:46px;height:14px;background:#2fa3c7;border-radius:6px 6px 0 0}
+  .chest{position:absolute;right:40px;top:262px;width:56px;height:42px;background:#c47a1d;border:3px solid #6b3f0d;border-radius:6px 6px 2px 2px}
+  .progress-card{position:absolute;left:8px;top:22px;width:215px;background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.2);padding:14px 12px;font-family:var(--sans)}
+  .progress-card .fa{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:700}
+  .progress-card h4{margin:0 0 10px;font-size:20px}
+  .progress-card .rows{border:1px solid #e3e3e3;border-radius:6px}
+  .progress-card .row{display:flex;justify-content:space-between;align-items:center;padding:7px 8px;border-bottom:1px solid #e3e3e3;font-size:12px;color:#555}
+  .progress-card .row:last-child{border-bottom:0}
+  .progress-card .row b{font-size:15px;color:#000}
+  .progress-card a{display:block;margin-top:10px;background:var(--green);color:#fff;text-align:center;padding:8px;border-radius:5px;text-decoration:none;font-size:15px}
+
+  /* ============ FOOTER ============ */
+  footer{background:var(--dark);color:#ddd;position:relative;z-index:6;padding:40px 80px 60px;font-family:var(--sans)}
+  .ft-inner{max-width:1100px;margin:0 auto}
+  .ft-top{display:flex;align-items:center;gap:0;padding-left:30px}
+  .ft-top .logo{color:#fff;width:auto;height:auto;margin-right:40px}
+  .ft-top .logo .sch{color:#fff}
+  .ft-top a.fl{color:#FFF4A3;font-size:15px;text-decoration:none;padding:0 26px}
+  .ft-cols{display:flex;justify-content:flex-start;gap:0;margin:34px 0 0 0;padding-left:20px}
+  .ft-col{width:230px;text-align:center}
+  .ft-col h5{font-size:19px;font-weight:400;color:#fff;margin:0 0 16px;font-family:var(--ui)}
+  .ft-col a{display:block;color:#ddd;font-size:12px;line-height:1.45;text-decoration:none}
+  .ft-col a:hover{text-decoration:underline}
+  .ft-bottom{text-align:center;margin-top:60px;font-size:12px;color:#ddd;font-family:var(--ui)}
+  .ft-icons{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:16px;font-family:var(--sans);font-size:16px}
+  .ft-icons span.i{width:18px;height:18px;background:#fff;border-radius:3px}
+  .ft-icons a{color:#fff;text-decoration:none}
+  .ft-bottom p{margin:6px auto;max-width:960px}
+  .ft-bottom a{color:#ddd}
+</style>
+</head>
+<body>
+
+<!-- ================= TOP NAV ================= -->
+<div id="pagetop">
+  <a class="logo" href="#"><span class="w3">W<sup>3</sup></span><span class="sch">schools</span></a>
+  <a class="tnb-btn">Tutorials <span class="caret"></span></a>
+  <a class="tnb-btn">References <span class="caret"></span></a>
+  <a class="tnb-btn">Exercises <span class="caret"></span></a>
+  <a class="tnb-btn">Certificates <span class="caret"></span></a>
+  <div class="search">
+    <input type="text" placeholder="Search...">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 22 22"/></svg>
+  </div>
+  <span class="icon-btn" title="Toggle dark mode">
+    <svg width="18" height="18" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="#000" stroke-width="2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="#000"/></svg>
+  </span>
+  <span class="icon-btn" title="More">
+    <svg width="4" height="18" viewBox="0 0 4 18"><circle cx="2" cy="2" r="2"/><circle cx="2" cy="9" r="2"/><circle cx="2" cy="16" r="2"/></svg>
+  </span>
+  <div class="tnb-right">
+    <a class="tnb-link" href="#">Spaces</a>
+    <a class="tnb-link" href="#">Upgrade</a>
+    <a class="adv-badge" href="#">
+      <svg class="fox" viewBox="0 0 26 26"><rect x="3" y="7" width="20" height="16" rx="4" fill="#E39B3A"/><path d="M4 9 6 2l5 6M22 9l-2-7-5 6" fill="#E39B3A"/><rect x="8" y="13" width="3" height="3" fill="#222"/><rect x="15" y="13" width="3" height="3" fill="#222"/><rect x="8" y="17" width="10" height="5" rx="2" fill="#fff"/></svg>
+      <span><b>W3Schools app</b><small>Start the adventure</small></span>
+      <span class="new">NEW</span>
+    </a>
+    <a class="btn-paid" href="#">Paid Courses</a>
+    <a class="btn-signin" href="#">Sign In</a>
+  </div>
+</div>
+
+<!-- ================= SUB NAV ================= -->
+<div id="subtopnav">
+  <a href="#">HTML</a><a href="#">CSS</a><a href="#" class="active">JavaScript</a><a href="#">SQL</a><a href="#">Python</a>
+  <a href="#">Java</a><a href="#">PHP</a><a href="#">C</a><a href="#">C++</a><a href="#">C#</a><a href="#">AWS</a>
+  <a href="#">W3.CSS</a><a href="#">How To</a><a href="#">Bootstrap</a><a href="#">React</a><a href="#">MySQL</a>
+  <a href="#">jQuery</a><a href="#">Excel</a><a href="#">XML</a><a href="#">Django</a><a href="#">NumPy</a><a href="#">Pandas</a>
+  <span class="scroll-r">&#10095;</span>
+</div>
+
+<!-- ================= LEFT MENU ================= -->
+<div id="leftmenu">
+  <div id="leftmenuinner">
+    <h2>JS Tutorial</h2>
+    <a href="#">JS Home</a>
+    <a href="#">JS Introduction</a>
+    <a href="#">JS Where To</a>
+    <a href="#">JS Output</a>
+    <a href="#" class="acc">JS Syntax</a>
+    <a href="#" class="acc">JS Operators</a>
+    <a href="#" class="acc">JS If Conditions</a>
+    <a href="#" class="acc">JS Loops</a>
+    <a href="#" class="acc">JS Strings</a>
+    <a  class="acc">JS Numbers</a>
+    <a  class="acc">JS Functions</a>
+    <a id="elso">JS Timers</a>                      <!--1 feladat-->
+    <a id="masodik" class="acc">JS Objects</a>      <!--2 feladat-->
+    <a id="harmadik" class="acc">JS Scope</a>       <!--3 feladat-->
+    <a id="negyedik" class="acc">JS Dates</a>       <!--4 feladat-->
+    <a class="acc open">JS Arrays</a>
+    <div class="sub">
+      <a href="#">JS Arrays</a>
+      <a href="#" class="active">JS Array Constructor</a>
+      <a href="#">JS Array Methods</a>
+      <a href="#">JS Array Search</a>
+      <a href="#">JS Array Sort</a>
+      <a href="#">JS Array Iterations</a>
+      <a href="#">JS Array Reference</a>
+      <a href="#">JS Array const</a>
+      <a href="#">Code Challenge</a>
+    </div>
+    <a href="#" class="acc">JS Sets</a>
+    <a href="#" class="acc">JS Maps</a>
+    <a href="#" class="acc">JS Iterations</a>
+    <a href="#" class="acc">JS Math</a>
+    <a href="#" class="acc">JS RegExp</a>
+    <a href="#" class="acc">JS Data Types</a>
+    <a href="#" class="acc">JS Errors</a>
+    <a href="#" class="acc">JS Debugging</a>
+    <a href="#" class="acc">JS Style Guide</a>
+    <a href="#" class="acc">JS Reference</a>
+    <a href="#">JS Projects <span class="new-tag">New</span></a>
+    <a href="#">JS Versions</a>
+    <a href="#" class="acc">JS HTML DOM</a>
+    <a href="#" class="acc">JS HTML Events</a>
+    <a href="#">JS HTML First</a>
+
+    <h2 class="sp">JS Web API</h2>
+    <a href="#" class="acc">JS Window API</a>
+    <a href="#" class="acc">JS Fetch API</a>
+    <a href="#" class="acc">JS JSON</a>
+    <a href="#" class="acc">JS Web API</a>
+
+    <h2 class="sp">JS Advanced</h2>
+    <a href="#">JS Temporal <span class="new-tag">New</span></a>
+    <a href="#" class="acc">JS Functions</a>
+    <a href="#" class="acc">JS Objects</a>
+    <a href="#" class="acc">JS Classes</a>
+    <a href="#" class="acc">JS Asynchronous</a>
+    <a href="#" class="acc">JS Modules</a>
+    <a href="#" class="acc">JS Meta &amp; Proxy</a>
+    <a href="#" class="acc">JS Typed Arrays</a>
+    <a href="#" class="acc">JS DOM Navigation</a>
+    <a href="#" class="acc">JS Graphics</a>
+
+    <h2 class="sp">Old Technologies</h2>
+    <a href="#" class="acc">JS AJAX</a>
+    <a href="#" class="acc">JS jQuery</a>
+    <a href="#" class="acc">JS JSONP</a>
+
+    <h2 class="sp">JS Examples</h2>
+    <a href="#" class="acc">JS Examples</a>
+    <div class="lm-spacer"></div>
+  </div>
+</div>
+
+<!-- ================= CONTENT ================= -->
+<div id="belowtopnav">
+  <div id="main">
+
+    <div id="mainLeaderboard" class="ad"></div>
+
+    <h1 class="with-bookmark">The new Array() Constructor
+      <svg width="16" height="20" viewBox="0 0 16 20" fill="none" stroke="#04AA6D" stroke-width="2"><path d="M2 1h12v17l-6-4-6 4z"/></svg>
+    </h1>
+
+    <div class="nextprev">
+      <a class="btn btn-prev" href="#">&#10094; Previous</a>
+      <a class="btn btn-next" href="#">Next &#10095;</a>
+    </div>
+
+    <div class="ws-info">
+      <p>Calling <b>new Array()</b> builds and returns a brand new <b>Array object</b>.</p>
+    </div>
+
+    <div class="example">
+      <h3>Syntax</h3>
+<div class="code"><span class="kw">new</span> Array()
+<span class="kw">new</span> Array(number)
+<span class="kw">new</span> Array(element1, element2, ..., elementN)
+
+Array()
+Array(number)
+Array(element1, element2, ..., elementN)</div>
+    </div>
+
+    <div class="example">
+      <h3>Examples</h3>
+<div class="code"><span class="kw">new</span> Array()
+<span class="kw">new</span> Array(<span class="num">3</span>)
+<span class="kw">new</span> Array(<span class="str">"3"</span>)
+<span class="kw">new</span> Array(<span class="str">"Saab"</span>, <span class="str">"Volvo"</span>, <span class="str">"BMW"</span>)</div>
+      <a class="try" href="#">Try it Yourself &raquo;</a>
+<div class="code">Array()
+Array(<span class="num">3</span>)
+Array(<span class="str">"3"</span>)
+Array(<span class="str">"Saab"</span>, <span class="str">"Volvo"</span>, <span class="str">"BMW"</span>)</div>
+      <a class="try" href="#">Try it Yourself &raquo;</a>
+    </div>
+
+    <hr>
+    <div class="stretch">
+      <table class="ws">
+        <tr><th>Syntax</th><th>Description</th></tr>
+        <tr><td>new Array()</td><td>Returns an array with no elements.</td></tr>
+        <tr><td>new Array(x)</td><td>Returns an array with x empty slots.</td></tr>
+        <tr><td>new Array(elem1)</td><td>Returns an array holding a single element.</td></tr>
+        <tr><td>new Array(elem1,...,elemN)</td><td>Returns an array holding all listed elements.</td></tr>
+      </table>
+    </div>
+    <hr>
+
+    <div class="h2share">
+      <h2>The Difference? new Array() vs Array()</h2>
+      <div class="share">SHARE
+        <span class="ic"><svg width="13" height="13" viewBox="0 0 24 24"><path d="M3 3h5l13 18h-5zM20 3l-7 8M4 21l7-8" stroke="#000" stroke-width="2.4" fill="none"/></svg></span>
+        <span class="ic"><svg width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M13 22v-8h3l.5-3H13V9c0-1 .5-1.5 1.5-1.5H17V5h-3c-2.5 0-4 1.5-4 4v2H8v3h2v8z" fill="#fff"/></svg></span>
+        <span class="ic"><svg width="13" height="13" viewBox="0 0 24 24"><rect width="24" height="24" rx="3"/><path d="M6 10v8M6 6v1M10 18v-8m0 4c0-3 6-4 6 0v4" stroke="#fff" stroke-width="2.4"/></svg></span>
+        <span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg></span>
+      </div>
+    </div>
+    <p>In practice, <b>new Array()</b> and <b>Array()</b> behave identically.</p>
+    <p>Either form gives you a fresh array as the result.</p>
+    <hr>
+
+    <div class="ws-note">
+      <h2>Note</h2>
+      <p>The Array function is clever about how it is called.</p>
+      <p>When the <b>new keyword</b> is missing, it notices this on its own.</p>
+      <p>It then quietly behaves as if <b>new</b> had been written.</p>
+    </div>
+
+    <hr>
+    <div class="ad" style="height:330px;background:#fff;flex-direction:column;justify-content:flex-end">
+      <a class="remove-ads" href="#">REMOVE ADS</a>
+    </div>
+    <hr>
+
+    <h2>JavaScript new Array()</h2>
+    <p>JavaScript ships with a built-in array constructor: <code class="cs">new Array()</code>.</p>
+    <p>In most situations you can simply write <code class="cs">[]</code> instead.</p>
+    <p>Each of the following lines creates an empty array called <code class="cs">points</code>:</p>
+    <div class="example">
+<div class="code"><span class="kw">const</span> points = <span class="kw">new</span> Array();
+<span class="kw">const</span> points = [];</div>
+    </div>
+    <p>Each of the following lines creates an array that holds 6 numbers:</p>
+    <div class="example">
+<div class="code"><span class="kw">const</span> points = <span class="kw">new</span> Array(<span class="num">40</span>, <span class="num">100</span>, <span class="num">1</span>, <span class="num">5</span>, <span class="num">25</span>, <span class="num">10</span>);
+<span class="kw">const</span> points = [<span class="num">40</span>, <span class="num">100</span>, <span class="num">1</span>, <span class="num">5</span>, <span class="num">25</span>, <span class="num">10</span>];</div>
+      <a class="try" href="#">Try it Yourself &raquo;</a>
+    </div>
+
+    <p>Using the <code class="cs">new</code> keyword can lead to surprising results:</p>
+    <div class="example">
+<div class="code"><span class="cm">// An array with three elements:</span>
+<span class="kw">const</span> points = <span class="kw">new</span> Array(<span class="num">40</span>, <span class="num">100</span>, <span class="num">1</span>);</div>
+      <a class="try" href="#">Try it Yourself &raquo;</a>
+    </div>
+    <div class="example">
+<div class="code"><span class="cm">// An array with two elements:</span>
+<span class="kw">const</span> points = <span class="kw">new</span> Array(<span class="num">40</span>, <span class="num">100</span>);</div>
+      <a class="try" href="#">Try it Yourself &raquo;</a>
+    </div>
+    <div class="example">
+<div class="code"><span class="cm">// An array with one element ???</span>
+<span class="kw">const</span> points = <span class="kw">new</span> Array(<span class="num">40</span>);  </div>
+      <a class="try" href="#">Try it Yourself &raquo;</a>
+    </div>
+
+    <div class="example">
+      <h3>A Common Error</h3>
+<div class="code"><span class="kw">const</span> points = [<span class="num">40</span>];</div>
+      <p>does not do the same as:</p>
+<div class="code"><span class="kw">const</span> points = <span class="kw">new</span> Array(<span class="num">40</span>);</div>
+    </div>
+    <div class="example">
+<div class="code"><span class="cm">// An array with one element:</span>
+<span class="kw">const</span> points = [<span class="num">40</span>];</div>
+      <a class="try" href="#">Try it Yourself &raquo;</a>
+    </div>
+    <div class="example">
+<div class="code"><span class="cm">// An array with 40 empty elements:</span>
+<span class="kw">const</span> points = <span class="kw">new</span> Array(<span class="num">40</span>);  </div>
+      <a class="try" href="#">Try it Yourself &raquo;</a>
+    </div>
+
+    <div class="ws-note">
+      <h2>Important Warning</h2>
+      <p>Whenever you can, prefer the array literal <b>[ ]</b> over <b>new Array()</b>.</p>
+      <p>Passing a single number to <b>new Array(number)</b> is a risky special case.</p>
+      <p><b>new Array(3)</b> gives you 3 empty slots, not an array that holds the value 3.</p>
+      <p>The <b>[ ]</b> form is shorter, clearer, and never falls into this "single number trap":</p>
+      <p>For instance, <b>[3]</b> really is <b>[3]</b>, and not 3 empty slots.</p>
+    </div>
+
+    <hr>
+    <h2>Array Literal (Preferred)</h2>
+    <p>The usual, recommended way to make an array is the array literal:</p>
+    <div class="example">
+      <h3>Example</h3>
+<div class="code"><span class="kw">const</span> cars = [<span class="str">"Saab"</span>, <span class="str">"Volvo"</span>, <span class="str">"BMW"</span>];</div>
+      <a class="try" href="#">Try it Yourself &raquo;</a>
+    </div>
+    <hr>
+
+    <div class="ws-note large">
+      <h2>Learn More:</h2>
+      <p><a href="#">Array Tutorial</a></p>
+      <p><a href="#">Array Methods</a></p>
+      <p><a href="#">Array Search Methods</a></p>
+      <p><a href="#">Array Sort Methods</a></p>
+      <p><a href="#">Array Iteration Methods</a></p>
+      <p><a href="#">Full JavaScript Array Reference</a></p>
+    </div>
+    <hr>
+
+    <div id="exercisecontainer">
+      <h2>Exercise<span class="qmark" title="Test what you learned">?</span></h2>
+      <p class="exq">What is the value of <code>points.length</code>?<br>
+        <span class="codeblock">const points = new Array(40);</span></p>
+      <form class="quiz" id="quiz" onsubmit="return checkQuiz(event)">
+        <label class="quizoption"><input type="radio" name="q" value="1"><code>1</code></label>
+        <label class="quizoption"><input type="radio" name="q" value="40"><code>40</code></label>
+        <label class="quizoption"><input type="radio" name="q" value="0"><code>0</code></label>
+        <div style="text-align:center"><button class="ws-btn" type="submit">Submit Answer &raquo;</button></div>
+        <div id="exmsg" style="text-align:center"></div>
+      </form>
+    </div>
+    <hr>
+
+    <div class="nextprev">
+      <a class="btn btn-prev" href="#">&#10094; Previous</a>
+      <a class="btn btn-next" href="#">Next &#10095;</a>
+    </div>
+    <div class="track"><a href="#">Sign in to track progress</a></div>
+    <div style="height:40px"></div>
+  </div>
+
+  <!-- right column -->
+  <div id="right">
+    <div class="cert">
+      <div class="mini">W<sup style="font-size:8px">3</sup><small>schools</small></div>
+      <div class="jsbox">JS</div>
+      <h4>Get Certified in JavaScript</h4>
+      <div class="price">$95</div>
+      <a href="#">Get certified</a>
+    </div>
+    <div class="sticky">
+      <div class="social"><span>&#9654;</span><span>in</span><span>d</span><span>f</span><span>&#9675;</span><span>&#9834;</span></div>
+      <a class="remove-ads" href="#" style="margin:6px 0 10px">REMOVE ADS</a>
+      <div class="side-ad"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ADVENTURE BAND ================= -->
+<div class="adventure">
+  <div class="progress-card">
+    <div class="fa">FREE ACCOUNT</div>
+    <h4>Track your progress</h4>
+    <div class="rows">
+      <div class="row">XP earned <b>0</b></div>
+      <div class="row">Day streak <b>0</b></div>
+      <div class="row">Spaces <b>0</b></div>
+      <div class="row">League <b>&mdash;</b></div>
+    </div>
+    <a href="#">Sign in to track progress</a>
+  </div>
+  <div class="txt">
+    <div class="tag">NEW</div>
+    <h3>Learn in Adventure Mode</h3>
+    <p>Bite-sized coding lessons and challenges, made for practice on the go.</p>
+    <div class="stores">
+      <a href="#"><svg width="20" height="24" viewBox="0 0 20 24" fill="#fff"><path d="M16 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9s-2-.9-3.4-.9C5.3 6.8 3.6 7.9 2.7 9.5c-1.9 3.3-.5 8.1 1.3 10.8.9 1.3 1.9 2.7 3.3 2.7 1.3-.1 1.8-.9 3.4-.9s2 .9 3.4.8c1.4 0 2.3-1.3 3.2-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.7-1-2.7-4.7zM13.5 4.8c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+      <a href="#"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M1 1l11 10L1 21z" fill="#34A853"/><path d="M1 1l14 7-3 3z" fill="#FBBC04"/><path d="M1 21l14-7-3-3z" fill="#EA4335"/><path d="M15 8l4 2.5c.7.5.7 1 0 1.5L15 14l-3-3z" fill="#4285F4"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a>
+      <a href="#"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2"><rect x="1" y="2" width="18" height="14" rx="2"/><path d="M5 19h10M5 7h6M5 11h4"/></svg><span><small>TRY NOW IN</small><b>Browser</b></span></a>
+    </div>
+  </div>
+  <!-- simple scenery -->
+  <div class="tree" style="left:1040px;top:180px;width:60px;height:60px"></div>
+  <div class="tree" style="left:1210px;top:130px;width:56px;height:70px"></div>
+  <div class="tree" style="left:1290px;top:110px;width:62px;height:80px"></div>
+  <div class="tree" style="left:1180px;top:165px;width:50px;height:55px"></div>
+  <div class="trunk" style="left:670px;top:236px;height:60px"></div>
+  <div class="sign">ADVENTURE</div>
+  <div class="hero"></div>
+  <div class="bubble">Learn more about<br>Adventure Mode &rsaquo;</div>
+  <div class="chest"></div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="ft-inner">
+    <div class="ft-top">
+      <a class="logo" href="#"><span class="w3">W<sup>3</sup></span><span class="sch">schools</span></a>
+      <a class="fl" href="#">PLUS</a>
+      <a class="fl" href="#">SPACES</a>
+      <a class="fl" href="#">GET CERTIFIED</a>
+      <a class="fl" href="#">FOR TEACHERS</a>
+      <a class="fl" href="#">PRACTICE</a>
+      <a class="fl" href="#">CONTACT US</a>
+    </div>
+    <div class="ft-cols">
+      <div class="ft-col"><h5>Top Tutorials</h5>
+        <a href="#">HTML Tutorial</a><a href="#">CSS Tutorial</a><a href="#">JavaScript Tutorial</a><a href="#">How To Tutorial</a>
+        <a href="#">SQL Tutorial</a><a href="#">Python Tutorial</a><a href="#">W3.CSS Tutorial</a><a href="#">Bootstrap Tutorial</a>
+        <a href="#">PHP Tutorial</a><a href="#">Java Tutorial</a><a href="#">C++ Tutorial</a><a href="#">jQuery Tutorial</a></div>
+      <div class="ft-col"><h5>Top References</h5>
+        <a href="#">HTML Reference</a><a href="#">CSS Reference</a><a href="#">JavaScript Reference</a><a href="#">SQL Reference</a>
+        <a href="#">Python Reference</a><a href="#">W3.CSS Reference</a><a href="#">Bootstrap Reference</a><a href="#">PHP Reference</a>
+        <a href="#">HTML Colors</a><a href="#">Java Reference</a><a href="#">AngularJS Reference</a><a href="#">jQuery Reference</a></div>
+      <div class="ft-col"><h5>Top Examples</h5>
+        <a href="#">HTML Examples</a><a href="#">CSS Examples</a><a href="#">JavaScript Examples</a><a href="#">How To Examples</a>
+        <a href="#">SQL Examples</a><a href="#">Python Examples</a><a href="#">W3.CSS Examples</a><a href="#">Bootstrap Examples</a>
+        <a href="#">PHP Examples</a><a href="#">Java Examples</a><a href="#">XML Examples</a><a href="#">jQuery Examples</a></div>
+      <div class="ft-col"><h5>Get Certified</h5>
+        <a href="#">HTML Certificate</a><a href="#">CSS Certificate</a><a href="#">JavaScript Certificate</a><a href="#">Front End Certificate</a>
+        <a href="#">SQL Certificate</a><a href="#">Python Certificate</a><a href="#">PHP Certificate</a><a href="#">jQuery Certificate</a>
+        <a href="#">Java Certificate</a><a href="#">C++ Certificate</a><a href="#">C# Certificate</a><a href="#">XML Certificate</a></div>
+    </div>
+    <div class="ft-bottom">
+      <div class="ft-icons"><span class="i"></span><span class="i"></span><span class="i"></span><span class="i"></span><span class="i"></span>
+        <a href="#">FORUM</a><a href="#">ABOUT</a><a href="#">CAMPUS</a></div>
+      <p>This page is a learning replica built for practice. Examples are simplified to make reading and learning easier.
+        Content is reviewed for errors, but full correctness cannot be guaranteed. See the <a href="#">terms of use</a>,
+        <a href="#">cookies</a> and <a href="#">privacy policy</a>.</p>
+      <p><a href="#">Copyright</a> &mdash; practice recreation. <a href="#">Styled after W3.CSS</a>.</p>
+    </div>
+  </div>
+</footer>
+<!--FEALADATOK-->
+<!--1.-->
+<script type="text/plain" id="elsofeladat">
+
+</script>
+<!--2.-->
+<script type="text/plain" id="masodikfeladat">
+
+</script>
+<!--3.-->
+<script type="text/plain" id="harmadikfeladat">
+
+</script>
+<!--4.-->
+<script type="text/plain" id="negyedikfeladat">
+</script>
+<script>
+  // a bal menüt úgy görgetjük, hogy az aktív elem látszódjon (mint az eredetin)
+  (function(){
+    const box = document.getElementById('leftmenuinner');
+    const act = box.querySelector('a.active');
+    if (act) box.scrollTop = act.offsetTop - 340;
+  })();
+
+  function checkQuiz(e){
+    e.preventDefault();
+    const sel = document.querySelector('#quiz input:checked');
+    const msg = document.getElementById('exmsg');
+    document.querySelectorAll('.quizoption').forEach(o=>o.classList.remove('ok','bad'));
+    if(!sel){ msg.textContent = 'Choose an answer first.'; return false; }
+    const opt = sel.closest('.quizoption');
+    if(sel.value === '40'){ opt.classList.add('ok'); msg.textContent = 'Correct! new Array(40) creates 40 empty slots.'; }
+    else { opt.classList.add('bad'); msg.textContent = 'Not quite - try again.'; }
+    return false;
+  }
+  function copyToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none;";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    window.getSelection()?.removeAllRanges();
+  }
+
+  // 1.
+  document.getElementById("elso").addEventListener("click", () => {
+    const code = document.getElementById("elsofeladat").textContent.trim();
+    copyToClipboard(code);
+  });
+  // 2.
+  document.getElementById("masodik").addEventListener("click", () => {
+    const code = document.getElementById("masodikfeladat").textContent.trim();
+    copyToClipboard(code);
+  });
+  // 3.
+  document.getElementById("harmadik").addEventListener("click", () => {
+    const code = document.getElementById("harmadikfeladat").textContent.trim();
+    copyToClipboard(code);
+  });
+  // 4.
+  document.getElementById("negyedik").addEventListener("click", () => {
+    const code = document.getElementById("negyedikfeladat").textContent.trim();
+    copyToClipboard(code);
+  });
+</script>
+</body>
+</html>
